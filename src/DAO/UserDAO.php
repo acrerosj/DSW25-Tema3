@@ -40,22 +40,26 @@ class UserDAO {
     }
 
     public function update(User $user) {
-        $sql = "UPDATE users SET name=:name, email=:email WHERE id=:id";
+        $sql = "UPDATE users SET name=:name, email=:email, password=:password, level=:level WHERE id=:id";
         $stmt = $this->conn->prepare($sql);
 
         $stmt->execute([
             'id' => $user->getId(),
             'name' => $user->getName(), 
-            'email' => $user->getEmail()
+            'email' => $user->getEmail(),
+            'password' => $user->getPassword(),
+            'level' => $user->getLevel()
         ]);
     }
 
     public function create(User $user): User {
-        $sql = "INSERT INTO users (name, email) VALUES(:name, :email)";
+        $sql = "INSERT INTO users (name, email, password, level) VALUES(:name, :email, :password, :level)";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute([
             'name' => $user->getName(), 
-            'email' => $user->getEmail()
+            'email' => $user->getEmail(),
+            'password' => $user->getPassword(),
+            'level' => $user->getLevel()
         ]);
         $user->setId($this->conn->lastInsertId());
         return $user;
